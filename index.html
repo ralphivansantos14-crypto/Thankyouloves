@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Meng, Happy Heart's Day 💖</title>
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  body {
+    margin: 0;
+    padding: 0;
+    background-color: #ade8f4; /* 🩵 color */
+    font-family: 'Quicksand', sans-serif;
+    overflow-x: hidden;
+    position: relative;
+  }
+  h1 {
+    font-family: 'Pacifico', cursive;
+    text-align: center;
+    margin-top: 40px;
+    font-size: 2.8em;
+    color: #023e8a;
+    animation: fadeIn 2s;
+  }
+  .container {
+    text-align: center;
+    padding: 20px;
+  }
+  button {
+    background-color: #0077b6;
+    color: white;
+    border: none;
+    padding: 15px 25px;
+    font-size: 1.2em;
+    border-radius: 15px;
+    cursor: pointer;
+    margin-top: 20px;
+    transition: 0.3s;
+  }
+  button:hover {
+    background-color: #0096c7;
+  }
+  #message {
+    margin-top: 30px;
+    font-size: 1.3em;
+    color: #03045e;
+    display: none;
+    animation: fadeIn 1.5s;
+  }
+  .slideshow {
+    margin-top: 20px;
+    display: none;
+    max-width: 90%;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0px 10px 20px rgba(0,0,0,0.2);
+  }
+  .slideshow img {
+    width: 100%;
+    border-radius: 20px;
+  }
+
+  /* Falling hearts */
+  .heart {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    transform: rotate(45deg);
+    animation: fall linear infinite;
+  }
+  .heart::before,
+  .heart::after {
+    content: "";
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+  }
+  .heart::before { top: -10px; left: 0; }
+  .heart::after { left: 10px; top: 0; }
+
+  @keyframes fall {
+    0% { transform: translateY(-50px) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+  }
+
+  @keyframes fadeIn { from {opacity: 0;} to {opacity:1;} }
+
+  /* Confetti for reveal */
+  .confetti {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    background-color: #ff6b81;
+    opacity: 0.8;
+    z-index: 1000;
+    pointer-events: none;
+  }
+
+  /* Mobile responsiveness */
+  @media(max-width:600px){
+    h1 { font-size:2em; }
+    button { font-size:1em; padding: 12px 20px; }
+    #message { font-size: 1.1em; }
+  }
+</style>
+</head>
+<body>
+
+<h1>Meng, Happy Heart's Day 💖</h1>
+
+<div class="container">
+  <button onclick="revealMessage()">Click to Reveal 💌</button>
+  <div id="message">
+    <p>You make my heart smile every day. Being with you is my favorite thing. I love every moment we share. My heart is happiest with you.</p>
+    <div class="slideshow">
+      <img src="pic1.jpg" alt="pic1">
+      <img src="pic2.jpg" alt="pic2">
+      <img src="pic3.jpg" alt="pic3">
+      <img src="pic4.jpg" alt="pic4">
+    </div>
+  </div>
+</div>
+
+<!-- Background music -->
+<audio autoplay loop>
+  <source src="your-song.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+  // Click to reveal message + slideshow + confetti
+  function revealMessage() {
+    const message = document.getElementById('message');
+    message.style.display = 'block';
+
+    // Show slideshow images one by one
+    const slides = document.querySelectorAll('.slideshow img');
+    let index = 0;
+    document.querySelector('.slideshow').style.display = 'block';
+    slides.forEach(img => img.style.display = 'none');
+    function showSlide() {
+      slides.forEach(img => img.style.display = 'none');
+      slides[index].style.display = 'block';
+      index = (index + 1) % slides.length;
+      setTimeout(showSlide, 2500);
+    }
+    showSlide();
+
+    // Trigger confetti hearts
+    createConfetti();
+  }
+
+  // Generate falling hearts
+  function createHearts() {
+    const colors = ['#ade8f4','white']; // 🩵 and 🤍
+    for(let i=0; i<50; i++){
+      const heart = document.createElement('div');
+      heart.classList.add('heart');
+      heart.style.backgroundColor = colors[Math.floor(Math.random()*colors.length)];
+      heart.style.left = Math.random() * window.innerWidth + 'px';
+      heart.style.animationDuration = (4 + Math.random() * 5) + 's';
+      const size = 10 + Math.random()*20;
+      heart.style.width = heart.style.height = size + 'px';
+      heart.style.borderRadius = '3px';
+      document.body.appendChild(heart);
+    }
+  }
+  createHearts();
+
+  // Confetti effect when message revealed
+  function createConfetti() {
+    for(let i=0; i<100; i++){
+      const confetti = document.createElement('div');
+      confetti.classList.add('confetti');
+      confetti.style.backgroundColor = Math.random() > 0.5 ? '#ade8f4' : '#ffffff';
+      confetti.style.left = Math.random() * window.innerWidth + 'px';
+      confetti.style.top = Math.random() * window.innerHeight + 'px';
+      confetti.style.width = confetti.style.height = 5 + Math.random()*10 + 'px';
+      document.body.appendChild(confetti);
+      // Animate falling
+      const fallTime = 2000 + Math.random()*2000;
+      confetti.animate([
+        { transform: `translateY(0px) rotate(0deg)` },
+        { transform: `translateY(${window.innerHeight}px) rotate(${Math.random()*360}deg)` }
+      ], { duration: fallTime, iterations: 1, easing: 'ease-out' });
+      setTimeout(() => confetti.remove(), fallTime);
+    }
+  }
+</script>
+
+</body>
+</html>
